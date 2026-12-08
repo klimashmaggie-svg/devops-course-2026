@@ -1,0 +1,6 @@
+---
+app_image: "ghcr.io/klimashmaggie-svg/devops-ci-app"
+app_tag: "9f20a9841c8c2cf3903e3c213016808e8d9320ef"
+app_container_name: "devops-ci-app"
+app_host_port: 5000
+app_internal_port: 5000
