@@ -161,3 +161,45 @@ docker compose logs
 Остановка:
 docker compose down
 
+
+## 10. Ansible
+
+### Infrastructure
+- Control node: macOS
+- Managed node: Ubuntu Server 24.04 ARM64
+- VM: devops-vm
+- IP: 192.168.56.2
+- Project directory: ansible/
+
+### Inventory
+- bootstrap.ini: student, SSH key, interactive sudo
+- prod.ini: devops, SSH key, non-interactive sudo
+
+### Roles
+- base: Docker Engine and dependencies
+- ssh: users, SSH keys, sudo and UFW
+- nginx: reverse proxy configuration
+- app: container deployment and health-check
+
+### Application
+- Image: ghcr.io/klimashmaggie-svg/devops-ci-app
+- SHA: 5f9234c5eec02b730ba9332d5c5fbeed07d628ee
+- Architecture: linux/arm64
+- Container: devops-ci-app
+- Container port: 127.0.0.1:5000
+- Nginx port: 80
+- Health endpoint: http://192.168.56.2/health
+
+### Deployment commands
+
+Initial deployment:
+ansible-playbook -i inventory/bootstrap.ini site.yml --ask-become-pass
+
+Repeated deployment:
+ansible-playbook site.yml
+
+Read-only audit:
+ansible-playbook verify.yml
+
+All Ansible commands are executed from ansible/.
+
